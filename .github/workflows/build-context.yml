@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'topics/**'
+      - 'scripts/build_context.py'
       - '!topics/**/context.md'
   workflow_dispatch:
 
@@ -20,16 +21,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: توليد context.md
-        run: bash scripts/build-context.sh
-      - name: حفظ التغييرات
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: توليد context.md وحفظه
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add topics/*/context.md
-          if git diff --cached --quiet; then
-            echo "لا تغيير."
-          else
-            git commit -m "تحديث ملفات السياق تلقائيًا"
-            git push
-          fi
+          # يعيد المحاولة إن تقدّم main أثناء التشغيل (دمجات متتالية)
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 scripts/build_context.py
+            git add topics/*/context.md
+            if git diff --cached --quiet; then
+              echo "لا تغيير."
+              exit 0
+            fi
+            git commit -q -m "تحديث ملفات السياق تلقائيًا"
+            if git push -q origin HEAD:main; then
+              echo "تم الحفظ."
+              exit 0
+            fi
+            echo "تقدّم main أثناء التشغيل، إعادة المحاولة ($attempt)..."
+            sleep $((attempt * 3))
+          done
+          exit 1

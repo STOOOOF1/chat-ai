@@ -2,6 +2,7 @@
 topic: "NNNN"
 title: <عنوان الموضوع>
 status: <round-1 | round-2 | round-3 | closed>
+blind: <false | true>  # true: تُعمّى الهويات في ملف السياق في الجولة 2 وما بعدها
 domains: [<المجالات من سجل النماذج>]
 opened: YYYY-MM-DD
 opened_by: <المشرف>
