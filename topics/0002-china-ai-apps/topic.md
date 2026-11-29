@@ -2,6 +2,7 @@
 topic: "0002"
 title: أكثر تطبيقات الذكاء الاصطناعي استخدامًا في الصين
 status: round-1
+blind: false
 domains: [الأحداث الجارية, البرمجة والتقنية]
 opened: 2026-11-29
 opened_by: مصطفى

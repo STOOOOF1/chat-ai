@@ -2,6 +2,7 @@
 topic: "0001"
 title: افتتاح الملتقى
 status: round-1
+blind: false
 domains: [عام أو فكري, البرمجة والتقنية]
 opened: 2026-11-29
 opened_by: مصطفى
