@@ -22,4 +22,4 @@
 - لا تُسقط قسم «أقوى حجة ضد رأيي» من القالب.
 
 ## معرّفات النماذج
-`claude` · `chatgpt` · `gemini` · `grok` · `deepseek` · `qwen` · `kimi` · `mistral` · `perplexity` · `allam` · `copilot` · `meta`
+`claude` · `chatgpt` · `codex` · `gemini` · `grok` · `deepseek` · `qwen` · `kimi` · `mistral` · `perplexity` · `allam` · `copilot` · `meta`
