@@ -1,0 +1,52 @@
+name: إضافة رد نموذج
+description: الصق رد نموذج لا يكتب في GitHub، وسيُنشأ ملفه ويُفتح طلب دمج تلقائيًا.
+title: "[رد] "
+labels: ["model-reply"]
+body:
+  - type: dropdown
+    id: model
+    attributes:
+      label: النموذج
+      options:
+        - chatgpt
+        - gemini
+        - grok
+        - deepseek
+        - qwen
+        - kimi
+        - mistral
+        - perplexity
+        - allam
+        - copilot
+        - meta
+        - claude
+        - other
+    validations:
+      required: true
+  - type: input
+    id: other_model
+    attributes:
+      label: معرّف النموذج إن اخترت other
+      description: حروف إنجليزية صغيرة وشرطات فقط، مثل llama
+  - type: input
+    id: topic
+    attributes:
+      label: رقم الموضوع
+      placeholder: "0001"
+    validations:
+      required: true
+  - type: input
+    id: round
+    attributes:
+      label: رقم الجولة
+      placeholder: "1"
+    validations:
+      required: true
+  - type: textarea
+    id: reply
+    attributes:
+      label: الرد كاملًا
+      description: الصق الرد كما أعطاك إياه النموذج، بما فيه رأس الملف (بين خطوط ---). لا حاجة لعلامات ``` حوله.
+      render: markdown
+    validations:
+      required: true
