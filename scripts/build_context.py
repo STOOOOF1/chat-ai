@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HIDE_KEYS = ("model", "version", "file")
+HIDE_KEYS = ("model", "version", "file", "organization", "org", "company")
 
 
 def front_matter(text):
